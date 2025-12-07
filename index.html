@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BECAS TRIPLE IMPACTO - 3 Becas en 90 Días</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        .slide {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+            position: relative;
+            animation: fadeIn 0.8s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .slide-content {
+            max-width: 1200px;
+            width: 100%;
+            background: white;
+            border-radius: 30px;
+            padding: 60px;
+            box-shadow: 0 30px 90px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            font-size: 3.5em;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: 900;
+            line-height: 1.2;
+        }
+
+        h2 {
+            font-size: 2.2em;
+            color: #2d3748;
+            margin-bottom: 30px;
+            text-align: center;
+            font-weight: 800;
+        }
+
+        h3 {
+            font-size: 1.8em;
+            color: #4a5568;
+            margin: 30px 0 20px;
+            font-weight: 700;
+        }
+
+        .subtitle {
+            font-size: 1.5em;
+            text-align: center;
+            color: #4a5568;
+            margin-bottom: 40px;
+            font-weight: 600;
+        }
+
+        .highlight-box {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            font-size: 1.3em;
+            text-align: center;
+            font-weight: 700;
+            box-shadow: 0 10px 30px rgba(245, 87, 108, 0.4);
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin: 30px 0;
+        }
+
+        .feature-card {
+            background: linear-gradient(135deg, #f6f8fb 0%, #e9ecef 100%);
+            padding: 25px;
+            border-radius: 15px;
+            border-left: 5px solid #667eea;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.3);
+        }
+
+        .pain-point {
+            background: #fff5f5;
+            border-left: 5px solid #fc8181;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            font-size: 1.1em;
+        }
+
+        .solution-point {
+            background: #f0fff4;
+            border-left: 5px solid #48bb78;
+            padding: 20px;
+            margin: 15px 0;
+            border-radius: 10px;
+            font-size: 1.1em;
+        }
+
+        .price-box {
+            text-align: center;
+            padding: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 20px;
+            margin: 40px 0;
+        }
+
+        .price-original {
+            font-size: 2em;
+            text-decoration: line-through;
+            opacity: 0.7;
+            margin: 10px 0;
+        }
+
+        .price-current {
+            font-size: 4em;
+            font-weight: 900;
+            margin: 20px 0;
+            text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 25px 60px;
+            font-size: 1.5em;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 900;
+            margin: 30px 0;
+            box-shadow: 0 15px 40px rgba(245, 87, 108, 0.5);
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 50px rgba(245, 87, 108, 0.7);
+        }
+
+        .bonus-card {
+            background: linear-gradient(135deg, #ffeaa7 0%, #fdcb6e 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border: 3px solid #f39c12;
+        }
+
+        .bonus-title {
+            font-size: 1.4em;
+            font-weight: 800;
+            color: #e67e22;
+            margin-bottom: 10px;
+        }
+
+        .bonus-value {
+            font-size: 1.2em;
+            font-weight: 700;
+            color: #d35400;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin: 40px 0;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 3em;
+            font-weight: 900;
+            margin-bottom: 10px;
+        }
+
+        .urgency-banner {
+            background: #ff6b6b;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: 700;
+            margin: 30px 0;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .guarantee-box {
+            background: #e8f5e9;
+            border: 3px solid #4caf50;
+            padding: 30px;
+            border-radius: 20px;
+            margin: 30px 0;
+            text-align: center;
+        }
+
+        .table-value {
+            width: 100%;
+            margin: 30px 0;
+            border-collapse: collapse;
+        }
+
+        .table-value th,
+        .table-value td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .table-value th {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            font-size: 1.2em;
+        }
+
+        .table-value tr:hover {
+            background: #f7fafc;
+        }
+
+        .emoji {
+            font-size: 1.5em;
+            margin-right: 10px;
+        }
+
+        .flag-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin: 30px 0;
+        }
+
+        .flag-item {
+            background: white;
+            padding: 15px 25px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            font-weight: 600;
+        }
+
+        .pillar-section {
+            background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+            padding: 25px;
+            border-radius: 15px;
+            margin: 20px 0;
+            border-left: 5px solid #3b82f6;
+        }
+
+        .pillar-title {
+            font-size: 1.3em;
+            font-weight: 800;
+            color: #1e40af;
+            margin-bottom: 15px;
+        }
+
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        li {
+            padding: 10px 0;
+            padding-left: 30px;
+            position: relative;
+        }
+
+        li:before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #48bb78;
+            font-weight: 900;
+            font-size: 1.3em;
+        }
+
+        .countdown {
+            background: #1a202c;
+            color: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            font-size: 1.5em;
+            font-weight: 700;
+            margin: 20px 0;
+        }
+
+        .contact-info {
+            text-align: center;
+            margin: 40px 0;
+            padding: 30px;
+            background: #f7fafc;
+            border-radius: 15px;
+        }
+
+        .contact-info a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.2em;
+            margin: 0 15px;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2em; }
+            h2 { font-size: 1.5em; }
+            .slide-content { padding: 30px 20px; }
+            .price-current { font-size: 2.5em; }
+            .cta-button { padding: 20px 40px; font-size: 1.2em; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- SLIDE 1: TÍTULO + GANCHO EMOCIONAL -->
+    <div class="slide">
+        <div class="slide-content">
+            <div class="urgency-banner" style="margin-bottom: 30px; background: #ff3366; font-size: 1.1em;">
+                ⏰ ÚLTIMO WORKSHOP 2025 • ÚLTIMAS BECAS 2026 • ACCIÓN AHORA
+            </div>
+
+            <h1>BECAS TRIPLE IMPACTO</h1>
+            <div class="subtitle">El único sistema de postulación múltiple que multiplica tus oportunidades x3</div>
+            
+            <div class="highlight-box">
+                <div style="font-size: 1.8em; margin-bottom: 20px;">3 BECAS • 3 PAÍSES • 90 DÍAS</div>
+                <div>Mientras trabajas tiempo completo y aunque tu inglés sea básico</div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <div style="font-size: 1.2em; color: #667eea; font-weight: 600;">
+                    El Programa de 12 Semanas para Aplicar a 3 Becas Completas en 90 Días
+                </div>
+            </div>
+
+            <div class="urgency-banner" style="margin-top: 30px; font-size: 1em;">
+                🔥 Si no actúas HOY, las becas 2026 se llenarán sin ti
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 2: EL DOLOR -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>¿Te viste reflejado/a en esto durante el workshop?</h2>
+
+            <div class="pain-point">
+                <span class="emoji">❌</span> <strong>Parálisis por análisis:</strong> Ves becas pero nunca aplicas
+            </div>
+
+            <div class="pain-point">
+                <span class="emoji">❌</span> <strong>Síndrome del impostor:</strong> "No tengo el perfil"
+            </div>
+
+            <div class="pain-point">
+                <span class="emoji">❌</span> <strong>Competencia imposible:</strong> Aplicas donde compiten 50,000
+            </div>
+
+            <div class="pain-point">
+                <span class="emoji">❌</span> <strong>Falta de tiempo:</strong> Trabajo 9-6, no puedo dedicarle meses
+            </div>
+
+            <div class="pain-point">
+                <span class="emoji">❌</span> <strong>Miedo al rechazo:</strong> ¿Y si invierto tiempo y me dicen que no?
+            </div>
+
+            <div class="highlight-box" style="margin-top: 50px;">
+                <div style="font-size: 1.5em; margin-bottom: 20px;">LA VERDAD INCÓMODA:</div>
+                <div style="font-size: 1.2em;">El problema NO es tu perfil. Es tu ESTRATEGIA.</div>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 30px;">
+                <div style="background: #fff5f5; padding: 20px; border-radius: 15px; text-align: center;">
+                    <div style="font-weight: 700; margin-bottom: 10px;">❌ Método Tradicional</div>
+                    <div>Aplicar a 1 beca con 50,000 competidores</div>
+                    <div style="font-size: 2em; color: #fc8181; font-weight: 900; margin-top: 10px;">0.02%</div>
+                    <div>probabilidad</div>
+                </div>
+                <div style="background: #f0fff4; padding: 20px; border-radius: 15px; text-align: center;">
+                    <div style="font-weight: 700; margin-bottom: 10px;">✅ Método Triple Impacto</div>
+                    <div>Aplicar a 3 becas con 100-200 competidores</div>
+                    <div style="font-size: 2em; color: #48bb78; font-weight: 900; margin-top: 10px;">75%</div>
+                    <div>probabilidad</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 3: LA SOLUCIÓN - LOS 7 PILARES -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>EL SISTEMA QUE MULTIPLICA TUS OPORTUNIDADES x36</h2>
+            
+            <div class="subtitle" style="font-size: 1.2em;">
+                En el workshop aprendiste DÓNDE buscar...<br>
+                Ahora te enseño CÓMO LOGRARLO paso a paso
+            </div>
+
+            <h3 style="text-align: center; color: #667eea; margin-top: 50px;">7 PILARES DE CONSTRUCCIÓN BECARIA</h3>
+
+            <div class="pillar-section">
+                <div class="pillar-title">FASE 1: DIAGNÓSTICO (Semanas 1-4)</div>
+                <ul>
+                    <li><span class="emoji">🧭</span> <strong>Pilar 1:</strong> Introspección Estratégica</li>
+                    <li><span class="emoji">🎯</span> <strong>Pilar 2:</strong> Selección Magistral de TUS 3 Becas</li>
+                    <li><span class="emoji">✅</span> <strong>Pilar 3:</strong> Validación de Elegibilidad</li>
+                </ul>
+            </div>
+
+            <div class="pillar-section">
+                <div class="pillar-title">FASE 2: CONSTRUCCIÓN (Semanas 5-7)</div>
+                <ul>
+                    <li><span class="emoji">✍️</span> <strong>Pilar 4:</strong> Documentos que Venden</li>
+                    <li><span class="emoji">👥</span> <strong>Pilar 5:</strong> Cartas de Recomendación Poderosas</li>
+                </ul>
+            </div>
+
+            <div class="pillar-section">
+                <div class="pillar-title">FASE 3: APLICACIÓN (Semanas 8-12)</div>
+                <ul>
+                    <li><span class="emoji">🗂️</span> <strong>Pilar 6:</strong> Organización Militar</li>
+                    <li><span class="emoji">🎤</span> <strong>Pilar 7:</strong> Envío y Preparación para Victoria</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 4: TRANSFORMACIÓN -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>LA TRANSFORMACIÓN GARANTIZADA</h2>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 40px;">
+                <div>
+                    <h3 style="color: #fc8181; text-align: center;">❌ DE DONDE VIENES (Punto A)</h3>
+                    <div class="pain-point">Estancado/a ganando $800-$2,500/mes</div>
+                    <div class="pain-point">Parálisis: has visto 100 videos pero CERO acción</div>
+                    <div class="pain-point">"No tengo el perfil" (promedio bajo, inglés básico)</div>
+                    <div class="pain-point">Miedo a invertir tiempo/dinero y ser rechazado/a</div>
+                </div>
+
+                <div>
+                    <h3 style="color: #48bb78; text-align: center;">✅ A DONDE LLEGAS en 90 días (Punto B)</h3>
+                    <div class="solution-point"><strong>3 APLICACIONES COMPLETAS</strong> enviadas</div>
+                    <div class="solution-point"><strong>Perfil magistral:</strong> CV europeo + cartas + recomendaciones</div>
+                    <div class="solution-point"><strong>Sistema replicable</strong> para más becas después</div>
+                    <div class="solution-point"><strong>Claridad absoluta</strong> sobre qué estudiar, dónde y cómo</div>
+                    <div class="solution-point"><strong>Confianza probada</strong> de que SÍ eres competitivo/a</div>
+                    <div class="solution-point"><strong>75% probabilidad de éxito</strong> (vs. 2% método tradicional)</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 5: QUÉ INCLUYE -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>QUÉ INCLUYE EL PROGRAMA COMPLETO</h2>
+
+            <div class="feature-grid">
+                <div class="feature-card">
+                    <h3 style="font-size: 1.3em; color: #667eea; margin-bottom: 15px;">📹 CONTENIDO EDUCATIVO</h3>
+                    <ul style="font-size: 0.95em;">
+                        <li>12 Clases Magistrales EN VIVO (2h c/u) - Lunes 7pm</li>
+                        <li>21 video-lecciones complementarias pregrabadas</li>
+                        <li>47 templates descargables</li>
+                        <li>7 cuadernos de trabajo paso a paso</li>
+                        <li>Grabaciones accesibles por 12 meses</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3 style="font-size: 1.3em; color: #667eea; margin-bottom: 15px;">👥 ACOMPAÑAMIENTO VIP</h3>
+                    <ul style="font-size: 0.95em;">
+                        <li><strong>3 Sesiones 1:1 personalizadas</strong></li>
+                        <li style="padding-left: 50px;">→ Semana 3: Validación de becas</li>
+                        <li style="padding-left: 50px;">→ Semana 7: Feedback de documentos</li>
+                        <li style="padding-left: 50px;">→ Semana 10: Pulido final</li>
+                        <li>Grupo Telegram VIP (&lt;24h respuesta)</li>
+                        <li>Q&A grupal semanal post-clase</li>
+                    </ul>
+                </div>
+
+                <div class="feature-card">
+                    <h3 style="font-size: 1.3em; color: #667eea; margin-bottom: 15px;">🎓 REVISIÓN PROFESIONAL</h3>
+                    <ul style="font-size: 0.95em;">
+                        <li>Panel de 3-4 becarios exitosos revisan tus documentos</li>
+                        <li>Feedback línea por línea en 10 días</li>
+                        <li>Scoring de probabilidad (0-100)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 6: BONOS -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>BONOS ESTRATÉGICOS</h2>
+            <div style="text-align: center; font-size: 1.5em; color: #e67e22; font-weight: 800; margin-bottom: 30px;">
+                Valor Total: $1,832
+            </div>
+
+            <div class="bonus-card">
+                <div class="bonus-title">🎁 BONO 1: Base de Datos Secreta 2025-2026</div>
+                <div class="bonus-value">($497)</div>
+                <div style="margin-top: 10px;">→ 200+ becas baja competencia (80% no están en Google)</div>
+            </div>
+
+            <div class="bonus-card">
+                <div class="bonus-title">🎁 BONO 2: Templates Premium de Documentos</div>
+                <div class="bonus-value">($397)</div>
+                <div style="margin-top: 10px;">→ 15 CVs + 10 cartas + 20 emails profesionales</div>
+            </div>
+
+            <div class="bonus-card">
+                <div class="bonus-title">🎁 BONO 3: Masterclass "Inglés Académico Express"</div>
+                <div class="bonus-value">($197)</div>
+                <div style="margin-top: 10px;">→ 200 frases académicas</div>
+            </div>
+
+            <div class="bonus-card">
+                <div class="bonus-title">🎁 BONO 4: Kit de Exámenes Internacionales</div>
+                <div class="bonus-value">($197)</div>
+                <div style="margin-top: 10px;">→ 10 exámenes modelo TOEFL/IELTS/Duolingo</div>
+            </div>
+
+            <div class="bonus-card">
+                <div class="bonus-title">🎁 BONO 5: "Perfil Imposible → Beca Completa"</div>
+                <div class="bonus-value">($297)</div>
+                <div style="margin-top: 10px;">→ Casos reales: promedio 3.2, 38 años con hijos, inglés B1</div>
+            </div>
+
+            <div class="bonus-card">
+                <div class="bonus-title">🎁 BONO 6: "Vida en Europa/USA con $600/mes"</div>
+                <div class="bonus-value">($97)</div>
+                <div style="margin-top: 10px;">→ Hacks de estudiante + trabajos part-time legales</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 7: RESULTADOS -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>RESULTADOS VERIFICADOS</h2>
+            <div class="subtitle">LO QUE NUESTROS ESTUDIANTES HAN LOGRADO (2023-2025)</div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <div>completan las 3 postulaciones en 90 días</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">87%</div>
+                    <div>consiguen mínimo 1 entrevista en 6 meses</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">73%</div>
+                    <div>son aceptados en al menos 1 beca completa</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">4.9/5</div>
+                    <div>rating promedio (500+ testimonios)</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">$48K</div>
+                    <div>USD valor promedio de beca ganada</div>
+                </div>
+            </div>
+
+            <h3 style="text-align: center; margin-top: 50px;">BECAS DONDE HAN SIDO ACEPTADOS:</h3>
+
+            <div class="flag-grid">
+                <div class="flag-item">🇩🇪 DAAD (Alemania)</div>
+                <div class="flag-item">🇪🇸 Fundación Carolina (España)</div>
+                <div class="flag-item">🇫🇷 Eiffel Excellence (Francia)</div>
+                <div class="flag-item">🇳🇱 Orange Tulip (Holanda)</div>
+                <div class="flag-item">🇮🇹 Invest Your Talent (Italia)</div>
+                <div class="flag-item">🇸🇪 Swedish Institute (Suecia)</div>
+                <div class="flag-item">🇬🇧 Chevening (UK)</div>
+                <div class="flag-item">🇧🇪 VLIR-UOS (Bélgica)</div>
+                <div class="flag-item">🇨🇭 Swiss Government (Suiza)</div>
+                <div class="flag-item">🇳🇴 Norway Quota (Noruega)</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 8: INVERSIÓN -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>INVERSIÓN + BONOS POR ACCIÓN RÁPIDA</h2>
+
+            <table class="table-value">
+                <thead>
+                    <tr>
+                        <th>COMPONENTE</th>
+                        <th style="text-align: right;">VALOR</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>12 Clases Magistrales EN VIVO</td>
+                        <td style="text-align: right; font-weight: 700;">$1,200</td>
+                    </tr>
+                    <tr>
+                        <td>21 Video-lecciones + Templates</td>
+                        <td style="text-align: right; font-weight: 700;">$497</td>
+                    </tr>
+                    <tr>
+                        <td>3 Sesiones VIP 1:1</td>
+                        <td style="text-align: right; font-weight: 700;">$900</td>
+                    </tr>
+                    <tr>
+                        <td>Revisión por Expertos Externos</td>
+                        <td style="text-align: right; font-weight: 700;">$897</td>
+                    </tr>
+                    <tr>
+                        <td>Grupo Telegram VIP</td>
+                        <td style="text-align: right; font-weight: 700;">$297</td>
+                    </tr>
+                    <tr>
+                        <td>Comunidad Alumni</td>
+                        <td style="text-align: right; font-weight: 700;">$197</td>
+                    </tr>
+                    <tr>
+                        <td>7 BONOS ESTRATÉGICOS</td>
+                        <td style="text-align: right; font-weight: 700;">$1,832</td>
+                    </tr>
+                    <tr style="background: #f7fafc; font-size: 1.3em;">
+                        <td><strong>VALOR TOTAL</strong></td>
+                        <td style="text-align: right; font-weight: 900; color: #667eea;">$5,820</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="price-box">
+                <div style="font-size: 2em; margin-bottom: 20px;">🔥 TU INVERSIÓN HOY:</div>
+                <div class="price-original">$5,820</div>
+                <div class="price-original" style="font-size: 1.5em;">$1,997</div>
+                <div class="price-current">$487 USD</div>
+                <div style="font-size: 1.3em; margin-top: 20px;">Pago único • Ahorro de $5,333</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 9: BONOS POR ACCIÓN RÁPIDA -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>BONOS EXCLUSIVOS POR ACCIÓN RÁPIDA</h2>
+
+            <div class="urgency-banner" style="font-size: 1.2em;">
+                ⏰ ÚLTIMO WORKSHOP 2025 • ÚLTIMAS OPORTUNIDADES BECAS 2026
+            </div>
+
+            <div class="urgency-banner" style="margin-top: 20px;">
+                🚨 SI TE INSCRIBES EN LAS PRÓXIMAS 48 HORAS:
+            </div>
+
+            <div class="bonus-card" style="background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%); color: white;">
+                <div class="bonus-title" style="color: white;">🎁 BONO PREMIUM #1: Mentoría 1:1 Adicional de 45 minutos</div>
+                <div class="bonus-value" style="color: white;">(Valor: $497)</div>
+                <div style="margin-top: 10px;">→ Estrategia personalizada pre-programa</div>
+                <div style="margin-top: 15px; font-weight: 900; font-size: 1.2em;">⚠️ Solo primeros 3 inscritos</div>
+            </div>
+
+            <div class="bonus-card" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); color: white;">
+                <div class="bonus-title" style="color: white;">🎁 BONO PREMIUM #2: Roadmap para Migrar Post-Maestría</div>
+                <div class="bonus-value" style="color: white;">(Valor: $397)</div>
+                <div style="margin-top: 10px;">→ Guía de 20+ páginas: permisos de trabajo + búsqueda empleo</div>
+                <div style="margin-top: 15px; font-weight: 900; font-size: 1.2em;">⚠️ Solo primeros 10 inscritos</div>
+            </div>
+
+            <div class="bonus-card" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); color: white;">
+                <div class="bonus-title" style="color: white;">🎁 BONO PREMIUM #3: Acceso de Por Vida a Actualizaciones</div>
+                <div class="bonus-value" style="color: white;">(Valor: $697)</div>
+                <div style="margin-top: 10px;">→ Nuevas clases + templates + base de datos actualizada</div>
+                <div style="margin-top: 15px; font-weight: 900; font-size: 1.2em;">⚠️ Solo primeros 15 inscritos</div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 40px; font-size: 1.5em;">
+                VALOR BONOS POR ACCIÓN RÁPIDA: $1,591 USD
+            </div>
+
+            <div class="urgency-banner" style="margin-top: 30px; background: #1a1a1a; font-size: 1.1em;">
+                ⚠️ Estos bonos NO volverán en 2026 • Solo para este grupo
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 10: GARANTÍAS + CTA -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>GARANTÍAS + CALL TO ACTION FINAL</h2>
+
+            <div class="guarantee-box">
+                <h3 style="color: #4caf50; margin-bottom: 20px;">🛡️ DOBLE GARANTÍA SIN RIESGO</h3>
+                <div style="font-size: 1.2em; font-weight: 600; margin-bottom: 15px;">
+                    GARANTÍA: Incondicional de 14 Días
+                </div>
+                <div style="font-size: 1.1em;">
+                    Prueba el programa completo. Si no es para ti, 100% de devolución sin preguntas.
+                </div>
+            </div>
+
+            <div class="highlight-box" style="margin-top: 50px;">
+                <div style="font-size: 1.8em; margin-bottom: 30px;">TU DECISIÓN HOY:</div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; text-align: left;">
+                    <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 15px;">
+                        <div style="font-weight: 900; margin-bottom: 10px;">OPCIÓN A: Seguir investigando solo/a</div>
+                        <div>→ Competir con 50,000</div>
+                        <div>→ Probabilidad 2%</div>
+                        <div>→ 12-24 meses</div>
+                    </div>
+                    <div style="background: rgba(255,255,255,0.2); padding: 20px; border-radius: 15px;">
+                        <div style="font-weight: 900; margin-bottom: 10px;">OPCIÓN B: Sistema probado</div>
+                        <div>→ Competir con 100-200</div>
+                        <div>→ Probabilidad 73%</div>
+                        <div>→ 90 días</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="background: #2d3748; color: white; padding: 30px; border-radius: 20px; margin: 40px 0;">
+                <h3 style="color: white; text-align: center; margin-bottom: 20px;">📅 FECHAS IMPORTANTES:</h3>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; text-align: center;">
+                    <div>
+                        <div style="font-weight: 700; margin-bottom: 5px;">Duración:</div>
+                        <div>3 meses</div>
+                    </div>
+                    <div>
+                        <div style="font-weight: 700; margin-bottom: 5px;">Horario:</div>
+                        <div>Lunes 7-9pm (Lima/Bogotá/CDMX)</div>
+                    </div>
+                    <div>
+                        <div style="font-weight: 700; margin-bottom: 5px;">Cupos:</div>
+                        <div>Solo 20 alumnos</div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <div class="urgency-banner" style="margin-bottom: 20px; font-size: 1em;">
+                    ⏰ CUPOS LIMITADOS • CIERRE EN 48 HORAS
+                </div>
+                <a href="https://arianarenatta.org/" class="cta-button">
+                    ASEGURAR MI CUPO AHORA → $487 USD
+                </a>
+                <div class="countdown">
+                    Cupos restantes: 20
+                </div>
+                <div style="background: #1a1a1a; color: white; padding: 15px; border-radius: 15px; margin-top: 20px; font-weight: 700;">
+                    🔥 Último grupo 2025 • Próximo grupo hasta 2026 (demasiado tarde)
+                </div>
+            </div>
+
+            <div style="background: #fff3cd; border: 3px solid #ffc107; padding: 30px; border-radius: 20px; margin-top: 50px; text-align: center;">
+                <div style="font-size: 1.4em; font-weight: 700; color: #856404; margin-bottom: 15px;">
+                    ⏰ ÚLTIMO WORKSHOP 2025 PARA BECAS 2026
+                </div>
+                <div style="font-size: 1.2em; color: #856404; line-height: 1.6;">
+                    Hace 3 años pudiste haber tomado esta decisión.<br>
+                    Hoy estarías estudiando en Europa con beca completa.<br>
+                    <strong>¿Vas a esperar 3 años más?</strong>
+                </div>
+                <div style="font-size: 1.3em; font-weight: 700; color: #856404; margin-top: 20px;">
+                    Las aplicaciones 2026 cierran en MESES. El tiempo corre. La decisión es tuya. 🚀
+                </div>
+                <div style="background: #ff3366; color: white; padding: 15px; border-radius: 10px; margin-top: 20px; font-size: 1.1em; font-weight: 900;">
+                    ⚠️ NO HABRÁ MÁS COHORTES EN 2025 • ESTA ES TU ÚLTIMA OPORTUNIDAD
+                </div>
+            </div>
+
+            <div class="contact-info">
+                <div style="font-size: 1.3em; font-weight: 700; margin-bottom: 20px;">¿Dudas?</div>
+                <div>
+                    <a href="/cdn-cgi/l/email-protection#dabba8b3bbb4bba8bfb4bbaeaebbe8eae8ee9abdb7bbb3b6f4b9b5b7">📧 <span class="__cf_email__" data-cfemail="29485b404847485b4c47485d5d481b191b1d694e44484045074a4644">[email&#160;protected]</span></a>
+                </div>
+                <div style="margin-top: 10px;">
+                    <a href="https://instagram.com/arianarenatta" target="_blank">📸 @arianarenatta</a>
+                </div>
+                <div style="margin-top: 10px; color: #4a5568;">
+                    🕐 Lun-Vie 9am-6pm (Lima)
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SLIDE 11: RETO -->
+    <div class="slide">
+        <div class="slide-content">
+            <h2>🎯 RETO ESPECIAL</h2>
+
+            <div class="highlight-box" style="font-size: 1.2em; text-align: left; line-height: 1.8;">
+                <div style="font-weight: 900; font-size: 1.3em; margin-bottom: 20px; text-align: center;">
+                    ¡GANA UN ACOMPAÑAMIENTO GRATIS!
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    Comparte en tus <strong>Historias de Instagram o TikTok</strong> con el hashtag:
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.3); padding: 15px; border-radius: 10px; margin: 20px 0; text-align: center; font-size: 1.5em; font-weight: 900;">
+                    #Mis3RutasBecarias
+                </div>
+                
+                <div style="margin-bottom: 15px;">
+                    Muestra el <strong>VALOR que MÁS te llevas</strong> de estas 3 sesiones del workshop gratuito:
+                </div>
+                
+                <div style="background: rgba(255,255,255,0.3); padding: 20px; border-radius: 10px; margin: 20px 0; text-align: center; font-weight: 700; line-height: 1.6;">
+                    <div style="font-size: 1.4em; color: #667eea; margin-bottom: 15px;">"TUS 3 RUTAS BECARIAS"</div>
+                    
+                    <div style="font-size: 1.1em; margin: 10px 0;">
+                        ✅ Clase 1: EL MAPA
+                    </div>
+                    <div style="font-size: 1.1em; margin: 10px 0;">
+                        ✅ Clase 2: LA BRÚJULA - Documentos que Destacan
+                    </div>
+                    <div style="font-size: 1.1em; margin: 10px 0;">
+                        ✅ Clase 3: EL ENVÍO - Sistema de Postulación
+                    </div>
+                </div>
+
+                <div style="background: rgba(102, 126, 234, 0.2); padding: 20px; border-radius: 10px; margin: 20px 0; text-align: center; font-style: italic; font-size: 1.1em;">
+                    <strong>¿Cuál fue tu mayor descubrimiento?</strong><br>
+                    <span style="margin-top: 10px; display: block;">"No necesitas ser perfecto. Necesitas ser ESTRATÉGICO."</span><br>
+                    <span style="font-size: 0.9em; margin-top: 10px; display: block;">- Ariana Renatta, Mentora de Becas Internacionales</span>
+                </div>
+                
+                <div style="margin-top: 30px; text-align: center; font-size: 1.3em;">
+                    📱 Manda el screenshot (Instagram o TikTok) al correo:<br>
+                    <strong style="font-size: 1.2em;">arianarenatta2024@gmail.com</strong>
+                </div>
+                
+                <div style="margin-top: 30px; text-align: center; font-weight: 900; font-size: 1.4em;">
+                    ✅ Entras al concurso de 1 acompañamiento GRATIS
+                </div>
+
+                <div class="urgency-banner" style="margin-top: 30px; font-size: 1.2em;">
+                    🏆 GANADOR SE ANUNCIA: LUNES 8 DE DICIEMBRE
+                </div>
+            </div>
+
+            <div style="text-
